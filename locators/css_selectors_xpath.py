@@ -42,7 +42,7 @@ try:
     navbar_2 = driver.find_element(By.XPATH, "//*[@class='navbar-component_nav__1X_4m']")
 
     form = driver.find_element(By.CLASS_NAME, "login_login__3EHKB")
-    form_1 = driver.find_element(By.CSS_SELECTOR, ".[login_login__3EHKB")
+    form_1 = driver.find_element(By.CSS_SELECTOR, ".login_login__3EHKB")
     form_2 = driver.find_element(By.XPATH,"//*[@class='login_login__3EHKB']")
 
     # by id "#element" для Selenium
@@ -54,7 +54,6 @@ try:
     root_2 = driver.find_elements(By.ID, "root")
     root_3 = driver.find_elements(By.CSS_SELECTOR, "#root")
 
-
     # by attribute - все, что не определено как класс или айди [placeholder='Email]
     name_input = driver.find_element(By.CSS_SELECTOR, "[placeholder='Email']")
     name_input_4 = driver.find_element(By.XPATH, "//*[@placeholder='Email']")
@@ -63,16 +62,51 @@ try:
     home = driver.find_element(By.CSS_SELECTOR, "[href='/home']")
     home_1 = driver.find_element(By.XPATH, "//*[@href='/home']")
 
-
     name_input_2 = driver.find_element(By.CSS_SELECTOR, "input[name='email']")
-    name_input3 = driver.find_element(By.XPATH, "//input[@name='email']")
+    name_input_3 = driver.find_element(By.XPATH, "//input[@name='email']")
 
     # by Name
     name_input_1 = driver.find_element(By.NAME, "email")
+    name_input_5 = driver.find_element(By.XPATH,"//*[text()='Registration']")
+    name_input_6 = driver.find_element(By.XPATH, "//*[contains(text(),'Registration')]")
 
     # by text only xPath
     login_button = driver.find_element(By.XPATH,"//*[text()='Login']")
 
+    # parrent
+    div_4 = driver.find_element(By.XPATH, "//h1/..")
+    div_5 = driver.find_element(By.XPATH, "//h1/parent::div")
+    div_6 = driver.find_element(By.XPATH, "//h1/parent::*")
+    div_7 = driver.find_element(By.XPATH, "//h1/ancestor-or-self::*")  # нумерация
+
+    # ancestors = driver.find_elements(By.XPATH, "//h1/ancestor::*")
+    # for ancestor in ancestors:
+    #     print(ancestor.tag_name)
+    # html
+    # body
+    # div
+    # div
+
+    ancestors = driver.find_elements(By.XPATH, "//h1/ancestor::*")
+    for ancestor in ancestors:
+        print(ancestor.text)
+    # PHONEBOOK
+    # HOME
+    # ABOUT
+    # LOGIN
+    #
+    # Login
+    # Registration
+    # PHONEBOOK
+    # HOME
+    # ABOUT
+    # LOGIN
+    # ...
+
+    # ancestor предки на всех вышестоящих уровнях
+    div_9 = driver.find_element(By.XPATH, "//h1/ancestor::*") # всех покажет
+    div_10 = driver.find_element(By.XPATH, "//h1/ancestor::body")
+    div_8 = driver.find_element(By.XPATH, "//h1/ancestor::div[@id='root']")
 
     # для driver.get("https://icarro-v1.netlify.app/login")
     # start -> ^
@@ -87,3 +121,17 @@ finally:
 
 
 # driver.close()
+
+# //*[@id='root' and @class='container'] найди это и это
+# //*[@id='root' or @class='container'] найди это или это
+# div>div>form>input - CSS от родителя вниз, пробел - любого уровня
+# //div/div/form/input - XPATH от родителя вниз
+# //h1/.. - XPATH от ребенка вверх
+# //h1/../h1/.. - XPATH от ребенка вверх на два уровня
+# //h1/parrent::div -  XPATH от ребенка вверх на один уровень
+# //h1/parrent::div/parrent::div -  XPATH от ребенка вверх на два уровня
+# //h1/parent::* -  XPATH от ребенка вверх
+# //h1/ancestor::div[@id='root'] - предки на всех вышестоящих уровнях
+# //h1/following-sibling::* на том же уровне все соседи сверху вниз
+# //a[@href='/login']/preceding-sibling::* на том же уровне все соседи снизу вверх
+# //a[@href='/login']/preceding-sibling::a[2] на том же уровне все соседи снизу вверх - второй по счету
